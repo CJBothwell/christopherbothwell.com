@@ -1,155 +1,355 @@
-/*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+/* ============================================================
+   Fonts
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');
 
+/* ============================================================
+   Design Tokens — Dark Theme (default)
+   ============================================================ */
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%), 0 16px 32px
-		rgba(var(--gray), 33%);
-}
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-regular.woff") format("woff");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-bold.woff") format("woff");
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
-body {
-	font-family: "Atkinson", sans-serif;
-	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
-	word-wrap: break-word;
-	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
-}
-main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
-}
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
-	line-height: 1.2;
-}
-h1 {
-	font-size: 3.052em;
-}
-h2 {
-	font-size: 2.441em;
-}
-h3 {
-	font-size: 1.953em;
-}
-h4 {
-	font-size: 1.563em;
-}
-h5 {
-	font-size: 1.25em;
-}
-strong,
-b {
-	font-weight: 700;
-}
-a {
-	color: var(--accent);
-}
-a:hover {
-	color: var(--accent);
-}
-p {
-	margin-bottom: 1em;
-}
-.prose p {
-	margin-bottom: 2em;
-}
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-input {
-	font-size: 16px;
-}
-table {
-	width: 100%;
-}
-img {
-	max-width: 100%;
-	height: auto;
-	border-radius: 8px;
-}
-code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
-}
-pre {
-	padding: 1.5em;
-	border-radius: 8px;
-}
-pre > code {
-	all: unset;
-}
-blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
-}
-hr {
-	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
-}
-@media (max-width: 720px) {
-	body {
-		font-size: 18px;
-	}
-	main {
-		padding: 1em;
-	}
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* Palette — matches bosswell.lua Lush theme exactly */
+  --c-bg:           #202020;
+  --c-surface:      #262626;
+  --c-text:         #ffffff;
+  --c-text-muted:   #878787;
+  --c-accent-muted: #afafd7;  /* gray_purple  — comments, muted text        */
+  --c-accent:       #0087af;  /* dark_blue    — UI chrome, links, borders    */
+  --c-pink:         #ffafdf;  /* pink         — keywords, operators          */
+  --c-fn:           #ffdfff;  /* light_purple — functions, identifiers       */
+  --c-glow-1:       #dfafff;  /* lavender     — booleans, floats, chars      */
+  --c-glow-2:       #afffff;  /* light_blue   — strings, delimiters          */
+  --c-emphasis:     #ff005f;  /* dark_pink    — errors, rare emphasis        */
+  --c-positive:     #afffd7;  /* mint         — constants, numbers, types    */
+  --c-highlight:    #ffffaf;  /* light_yellow — labels, todos, search        */
+
+  /* Semantic */
+  --c-border:   rgba(255, 255, 255, 0.08);
+  --c-code-bg:  #1a1a1a;
+
+  /* Shiki syntax highlighting — faithful to bosswell.lua token roles */
+  --shiki-foreground:              var(--c-text);
+  --shiki-background:              var(--c-code-bg);
+  --shiki-token-keyword:           var(--c-pink);      /* Keyword, Conditional, Operator, Statement */
+  --shiki-token-function:          var(--c-fn);        /* Function, Identifier */
+  --shiki-token-string:            var(--c-glow-2);    /* String, Delimiter */
+  --shiki-token-string-expression: var(--c-glow-2);    /* String */
+  --shiki-token-constant:          var(--c-positive);  /* Constant, Number, Type */
+  --shiki-token-parameter:         var(--c-fn);        /* Identifier/parameter */
+  --shiki-token-comment:           var(--c-accent-muted); /* Comment → gray_purple */
+  --shiki-token-punctuation:       var(--c-glow-2);    /* Delimiter → light_blue */
+  --shiki-token-link:              var(--c-accent);    /* UI links → dark_blue   */
+
+  /* Layout */
+  --max-width:     720px;
+  --header-height: 60px;
+
+  /* Effects */
+  --glow-accent: 0 0 12px rgba(0, 135, 175, 0.35);
+  --glow-cyan:   0 0 12px rgba(175, 255, 255, 0.25);
 }
 
+/* ============================================================
+   Light Theme tokens — shared values
+   Applied when: system prefers light (and user hasn't forced dark)
+                 OR user has explicitly chosen light via toggle
+   ============================================================ */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --c-bg:           #f5f5f0;
+    --c-surface:      #ffffff;
+    --c-text:         #1c1c1c;
+    --c-text-muted:   #5c5c5c;
+    --c-accent-muted: #7070a8;
+    --c-accent:       #006b8a;
+    --c-pink:         #b03070;
+    --c-fn:           #7744aa;
+    --c-glow-1:       #8060bb;
+    --c-glow-2:       #007a99;
+    --c-emphasis:     #cc0047;
+    --c-positive:     #006644;
+    --c-highlight:    #887700;
+
+    --c-border:  rgba(0, 0, 0, 0.1);
+    --c-code-bg: #ececea;
+
+    --shiki-foreground:              var(--c-text);
+    --shiki-background:              var(--c-code-bg);
+    --shiki-token-keyword:           var(--c-pink);
+    --shiki-token-function:          var(--c-fn);
+    --shiki-token-string:            var(--c-glow-2);
+    --shiki-token-string-expression: var(--c-glow-2);
+    --shiki-token-constant:          var(--c-positive);
+    --shiki-token-parameter:         var(--c-fn);
+    --shiki-token-comment:           var(--c-text-muted);
+    --shiki-token-punctuation:       var(--c-glow-2);
+    --shiki-token-link:              var(--c-accent);
+
+    --glow-accent: none;
+    --glow-cyan:   none;
+  }
+}
+
+/* Explicit light — overrides system preference */
+:root[data-theme="light"] {
+  --c-bg:           #f5f5f0;
+  --c-surface:      #ffffff;
+  --c-text:         #1c1c1c;
+  --c-text-muted:   #5c5c5c;
+  --c-accent-muted: #7070a8;
+  --c-accent:       #006b8a;
+  --c-pink:         #b03070;
+  --c-fn:           #7744aa;
+  --c-glow-1:       #8060bb;
+  --c-glow-2:       #007a99;
+  --c-emphasis:     #cc0047;
+  --c-positive:     #006644;
+  --c-highlight:    #887700;
+
+  --c-border:  rgba(0, 0, 0, 0.1);
+  --c-code-bg: #ececea;
+
+  --shiki-foreground:              var(--c-text);
+  --shiki-background:              var(--c-code-bg);
+  --shiki-token-keyword:           var(--c-pink);
+  --shiki-token-function:          var(--c-fn);
+  --shiki-token-string:            var(--c-glow-2);
+  --shiki-token-string-expression: var(--c-glow-2);
+  --shiki-token-constant:          var(--c-positive);
+  --shiki-token-parameter:         var(--c-fn);
+  --shiki-token-comment:           var(--c-text-muted);
+  --shiki-token-punctuation:       var(--c-glow-2);
+  --shiki-token-link:              var(--c-accent);
+
+  --glow-accent: none;
+  --glow-cyan:   none;
+}
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+main {
+  width: var(--max-width);
+  max-width: calc(100% - 2rem);
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 1.5em 0 0.5em;
+  color: var(--c-text);
+}
+
+h1 { font-size: 2rem;    margin-top: 0; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1.05rem; }
+
+p {
+  margin: 0 0 1.25em;
+}
+
+a {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(0, 135, 175, 0.4);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover {
+  color: var(--c-glow-2);
+  text-decoration-color: var(--c-glow-2);
+}
+
+strong, b {
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+em {
+  color: var(--c-accent-muted);
+  font-style: italic;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--c-border);
+  margin: 2rem 0;
+}
+
+/* ============================================================
+   Code
+   ============================================================ */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--c-code-bg);
+  color: var(--c-glow-2);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  border: 1px solid var(--c-border);
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  background: var(--c-code-bg) !important;
+  border: 1px solid var(--c-border);
+  border-left: 3px solid var(--c-accent);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  line-height: 1.65;
+}
+
+pre > code {
+  all: unset;
+  font-family: var(--font-mono);
+  font-size: inherit;
+}
+
+/* ============================================================
+   Blockquote
+   ============================================================ */
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1.25rem;
+  border-left: 3px solid var(--c-accent);
+  background: var(--c-surface);
+  border-radius: 0 6px 6px 0;
+  color: var(--c-text-muted);
+  font-style: italic;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   Lists
+   ============================================================ */
+ul, ol {
+  padding-left: 1.5rem;
+  margin: 0 0 1.25em;
+}
+
+li {
+  margin-bottom: 0.35em;
+}
+
+li::marker {
+  color: var(--c-accent);
+}
+
+/* ============================================================
+   Tables
+   ============================================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+th {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c-text-muted);
+  border-bottom: 1px solid var(--c-border);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+}
+
+td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--c-border);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
 .sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
-	position: absolute !important;
-	height: 1px;
-	width: 1px;
-	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
-	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
-	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
-	white-space: nowrap;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  background: var(--c-accent);
+  vertical-align: text-bottom;
+  animation: blink 1.2s step-start infinite;
+  margin-left: 2px;
+  border-radius: 1px;
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 1rem;
+  }
+
+  main {
+    padding: 2rem 1rem;
+  }
+
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
 }

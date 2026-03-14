@@ -1,0 +1,37 @@
+---
+interface Props {
+  tag: string;
+  href?: string;
+}
+
+const { tag, href } = Astro.props;
+---
+
+{href ? (
+  <a href={href} class="tag">{tag}</a>
+) : (
+  <span class="tag">{tag}</span>
+)}
+
+<style>
+  .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--c-accent-muted);
+    background: color-mix(in srgb, var(--c-accent) 8%, var(--c-surface));
+    border: 1px solid color-mix(in srgb, var(--c-accent) 25%, transparent);
+    border-radius: 3px;
+    padding: 0.15em 0.5em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  a.tag:hover {
+    color: var(--c-glow-2);
+    border-color: var(--c-accent);
+    background: color-mix(in srgb, var(--c-accent) 15%, var(--c-surface));
+    text-decoration: none;
+  }
+</style>
